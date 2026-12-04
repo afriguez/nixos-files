@@ -4,7 +4,7 @@
   outputs = inputs @ {
     self,
     nixpkgs,
-    minegrub-theme,
+    lanzaboote,
     ...
   }: let
     inherit (self) outputs;
@@ -14,7 +14,7 @@
     nixosConfigurations = {
       marija = lib.nixosSystem {
         specialArgs = {inherit inputs outputs;};
-        modules = [./hosts/marija minegrub-theme.nixosModules.default];
+        modules = [./hosts/marija lanzaboote.nixosModules.lanzaboote];
       };
 
       buro = lib.nixosSystem {
@@ -34,11 +34,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    minegrub-theme.url = "github:Lxtharia/minegrub-theme";
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     marija-cursors.url = "github:afriguez/marija-cursors";
     gamesentenceminer.url = "gitlab:afriguez/gsm-flake";
     herdr.url = "github:herdrdev/herdr";
     veadotube.url = "github:AugustoMegener/veadotube-mini-flake";
     anki-flake.url = "gitlab:afriguez/anki-flake";
+    hytale-launcher.url = "github:JPyke3/hytale-launcher-nix";
   };
 }

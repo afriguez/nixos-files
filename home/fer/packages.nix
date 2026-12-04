@@ -23,6 +23,7 @@
       (nnn.override {withNerdIcons = true;})
 
       # Desktop applications
+      audacity
       awatcher
       brave
       vesktop
@@ -73,5 +74,6 @@
       inputs.veadotube.packages.${pkgs.stdenv.hostPlatform.system}.default
       inputs.gamesentenceminer.packages.${pkgs.stdenv.hostPlatform.system}.default
       inputs.anki-flake.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.hytale-launcher.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 }

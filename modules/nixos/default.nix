@@ -10,4 +10,8 @@
     ./services.nix
     ./users.nix
   ];
+
+  services.tailscale = {
+    enable = true;
+  };
 }
